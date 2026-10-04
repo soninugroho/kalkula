@@ -75,3 +75,19 @@ The engines are pure, so they can run unchanged on the client or in an edge func
 
 - All data stays in this browser's localStorage. Clearing site data erases progress.
 - The parent dashboard has no PIN in this MVP.
+
+## Deployment (GitHub Pages)
+
+Every push to `main` runs the tests, builds, and publishes to
+https://soninugroho.github.io/kalkula/ via `.github/workflows/deploy.yml`.
+
+**On the iPad:** open the URL in Safari → Share → **Add to Home Screen**. It then
+opens full-screen like an app and works offline.
+
+Privacy:
+- Children's data (profiles, progress, PIN hash) lives only in that device's browser storage. It never reaches GitHub or any server.
+- Each device is separate: profiles made on one device don't appear on another.
+- **Use it from the Home Screen icon.** In a normal Safari tab, Safari can delete a site's stored data after 7 days without use. Home Screen apps are exempt.
+- Removing the Home Screen app or clearing Safari's website data erases the progress on that device.
+- The production build sets a strict Content-Security-Policy, bundles its own font, and makes no third-party requests.
+- It asks search engines not to index the site (`robots.txt` + `noindex`).

@@ -48,3 +48,8 @@
 [data-reduced-motion="true"] *, [data-reduced-motion="true"] *::before, [data-reduced-motion="true"] *::after {
   animation: none !important; transition: none !important;
 }
+
+/* Touch devices (iPad): no double-tap zoom or long-press callouts on controls,
+   no rubber-band bounce of the whole page. */
+button { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html, body { overscroll-behavior: none; }
