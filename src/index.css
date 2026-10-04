@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #1b1f3b;
+  --color-ink-soft: #5b6180;
+  --color-paper: #f5f6fb;
+  --color-line: #e3e6f0;
+  --color-brand: #4f46e5;
+  --color-brand-deep: #3730a3;
+  --color-good: #10b981;
+  --color-bad: #f43f5e;
+  --color-flame: #f59e0b;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 100% -10%, #e0e7ff 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #ccfbf1 0%, transparent 55%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { @apply cursor-pointer select-none; }
+  button:disabled { @apply cursor-not-allowed; }
+  :focus-visible { outline: 3px solid color-mix(in oklab, var(--color-brand) 60%, white); outline-offset: 2px; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@keyframes pop-in { from { transform: scale(.92); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@keyframes shake { 10%, 90% { transform: translateX(-2px) } 20%, 80% { transform: translateX(4px) } 30%, 50%, 70% { transform: translateX(-6px) } 40%, 60% { transform: translateX(6px) } }
+@keyframes float-up { from { transform: translateY(0); opacity: 1 } to { transform: translateY(-36px); opacity: 0 } }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 rgb(16 185 129 / .45) } 100% { box-shadow: 0 0 0 18px rgb(16 185 129 / 0) } }
+@keyframes rise { from { transform: translateY(8px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+
+.anim-pop { animation: pop-in .22s cubic-bezier(.2,.9,.3,1.2) both; }
+.anim-shake { animation: shake .4s ease both; }
+.anim-float { animation: float-up .8s ease-out both; }
+.anim-glow { animation: glow .5s ease-out; }
+.anim-rise { animation: rise .35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+[data-reduced-motion="true"] *, [data-reduced-motion="true"] *::before, [data-reduced-motion="true"] *::after {
+  animation: none !important; transition: none !important;
+}
