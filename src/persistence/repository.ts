@@ -12,7 +12,7 @@ export interface ProfileRepository {
   remove(id: string): Promise<void>;
 }
 
-interface KeyValueStore {
+export interface KeyValueStore {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
   removeItem(key: string): void;
@@ -72,14 +72,23 @@ export class MemoryStore implements KeyValueStore {
   }
 }
 
-export function createDefaultRepository(): ProfileRepository {
+let defaultStore: KeyValueStore | null = null;
+
+/** localStorage when usable (private mode can block it), otherwise in-memory. */
+export function getDefaultStore(): KeyValueStore {
+  if (defaultStore) return defaultStore;
   try {
     const ls = globalThis.localStorage;
     const probe = '__kalkula_probe__';
     ls.setItem(probe, '1');
     ls.removeItem(probe);
-    return new LocalStorageRepository(ls);
+    defaultStore = ls;
   } catch {
-    return new LocalStorageRepository(new MemoryStore());
+    defaultStore = new MemoryStore();
   }
+  return defaultStore;
+}
+
+export function createDefaultRepository(): ProfileRepository {
+  return new LocalStorageRepository(getDefaultStore());
 }

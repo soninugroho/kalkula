@@ -8,9 +8,10 @@ import { PlayScreen } from './ui/screens/PlayScreen';
 import { ResultsScreen } from './ui/screens/ResultsScreen';
 import { DiagnosticResults } from './ui/screens/DiagnosticResults';
 import { ParentDashboard } from './ui/screens/ParentDashboard';
+import { ParentGate } from './ui/screens/ParentGate';
 
 export default function App() {
-  const { loaded, screen, init } = useAppStore();
+  const { loaded, screen, init, go, hasParentPin, parentUnlocked } = useAppStore();
   const profile = useActiveProfile();
 
   useEffect(() => {
@@ -28,7 +29,8 @@ export default function App() {
       case 'play': return <PlayScreen />;
       case 'results': return <ResultsScreen />;
       case 'diagnosticResults': return <DiagnosticResults />;
-      case 'parent': return <ParentDashboard />;
+      case 'parent':
+        return parentUnlocked ? <ParentDashboard /> : <ParentGate mode={hasParentPin ? 'unlock' : 'create'} onCancel={() => go({ name: 'profiles' })} />;
       default: return <ProfilesScreen />;
     }
   })();

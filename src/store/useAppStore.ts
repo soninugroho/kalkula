@@ -15,7 +15,8 @@ import {
 import { createProfile, type NewChildInput } from '../engine/profile';
 import { createRng } from '../engine/random';
 import { defaultClock, isExpired, pauseTimer, resumeTimer } from '../engine/timer';
-import { createDefaultRepository, type ProfileRepository } from '../persistence/repository';
+import { createDefaultRepository, getDefaultStore, type ProfileRepository } from '../persistence/repository';
+import { hasPin, lockRemainingMs, registerFailure, setPin, verifyPin, type Lockout } from '../persistence/parentPin';
 
 // Thin orchestration layer: wires UI events to pure engine functions and
 // persists the profile after every change. No game rules live here.
@@ -44,6 +45,9 @@ interface AppState {
   screen: Screen;
   session: SessionState | null;
   lastResult: LastResult | null;
+  hasParentPin: boolean;
+  parentUnlocked: boolean;
+  pinLockout: Lockout;
 
   init(): Promise<void>;
   go(screen: Screen): void;
@@ -57,6 +61,9 @@ interface AppState {
   submit(raw: string, timedOut?: boolean): Feedback | null;
   next(): void;
   endSession(): void;
+
+  createParentPin(pin: string): Promise<void>;
+  unlockParent(pin: string): Promise<'ok' | 'wrong' | 'locked'>;
 }
 
 const rng = createRng();
@@ -104,6 +111,9 @@ export const useAppStore = create<AppState>((set, get) => {
     screen: { name: 'profiles' },
     session: null,
     lastResult: null,
+    hasParentPin: hasPin(getDefaultStore()),
+    parentUnlocked: false,
+    pinLockout: { failures: 0, lockedUntil: 0 },
 
     async init() {
       const profiles = await repo.loadAll();
@@ -176,7 +186,28 @@ export const useAppStore = create<AppState>((set, get) => {
       if (!session) return;
       finalize(session);
     },
+
+    async createParentPin(pin) {
+      await setPin(getDefaultStore(), pin);
+      set({ hasParentPin: true, parentUnlocked: true });
+    },
+
+    async unlockParent(pin) {
+      if (lockRemainingMs(get().pinLockout, Date.now()) > 0) return 'locked';
+      if (await verifyPin(getDefaultStore(), pin)) {
+        set({ parentUnlocked: true, pinLockout: { failures: 0, lockedUntil: 0 } });
+        return 'ok';
+      }
+      const pinLockout = registerFailure(get().pinLockout, Date.now());
+      set({ pinLockout });
+      return lockRemainingMs(pinLockout, Date.now()) > 0 ? 'locked' : 'wrong';
+    },
   };
+});
+
+// The dashboard relocks as soon as the parent navigates anywhere else.
+useAppStore.subscribe((s) => {
+  if (s.parentUnlocked && s.screen.name !== 'parent') useAppStore.setState({ parentUnlocked: false });
 });
 
 /** For the UI clock tick: has the session run out of time? */

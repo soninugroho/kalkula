@@ -7,6 +7,7 @@ import { skillReport } from '../../engine/masteryEngine';
 import { levelInfo, liveStreak, localDay } from '../../engine/progressionEngine';
 import { categorySnapshots, growthHighlights, recommend, strongestAndWeakest, weakFacts } from '../../engine/recommendations';
 import { useAppStore } from '../../store/useAppStore';
+import { ParentGate } from './ParentGate';
 import { Avatar, Button, Card, fmtMinutes, fmtPct, fmtSec, MasteryBar, Stat, TopBar } from '../components/ui';
 
 // One dashboard for all children, side by side — but each child is only
@@ -14,9 +15,20 @@ import { Avatar, Button, Card, fmtMinutes, fmtPct, fmtSec, MasteryBar, Stat, Top
 
 export function ParentDashboard() {
   const { profiles, go } = useAppStore();
+  const [changingPin, setChangingPin] = useState(false);
+  if (changingPin) return <ParentGate mode="change" onCancel={() => setChangingPin(false)} onDone={() => setChangingPin(false)} />;
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
-      <TopBar onBack={() => go({ name: 'profiles' })} title="Parent dashboard" />
+      <TopBar
+        onBack={() => go({ name: 'profiles' })}
+        title="Parent dashboard"
+        right={
+          <div className="flex gap-2">
+            <Button variant="secondary" className="!px-3 !py-2 text-sm" onClick={() => go({ name: 'setup' })}>+ Add player</Button>
+            <Button variant="secondary" className="!px-3 !py-2 text-sm" onClick={() => setChangingPin(true)}>Change PIN</Button>
+          </div>
+        }
+      />
       {profiles.length === 0 && <Card>No players yet.</Card>}
       <div className={`grid gap-5 ${profiles.length > 1 ? 'xl:grid-cols-2' : ''}`}>
         {profiles.map((p) => <ChildPanel key={p.id} profile={p} />)}

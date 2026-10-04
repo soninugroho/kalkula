@@ -31,7 +31,6 @@ export function ProfilesScreen() {
         })}
       </div>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Button variant="secondary" onClick={() => go({ name: 'setup' })}>+ Add player</Button>
         <Button variant="secondary" onClick={() => go({ name: 'parent' })}>Parent dashboard</Button>
       </div>
     </div>
