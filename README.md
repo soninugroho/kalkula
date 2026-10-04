@@ -90,4 +90,4 @@ Privacy:
 - **Use it from the Home Screen icon.** In a normal Safari tab, Safari can delete a site's stored data after 7 days without use. Home Screen apps are exempt.
 - Removing the Home Screen app or clearing Safari's website data erases the progress on that device.
 - The production build sets a strict Content-Security-Policy, bundles its own font, and makes no third-party requests.
-- It asks search engines not to index the site (`robots.txt` + `noindex`).
+- It asks search engines not to index the site (a `noindex` tag; the bundled `robots.txt` only takes effect if the site is ever served from a domain root).
