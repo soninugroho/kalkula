@@ -3,9 +3,6 @@
 A browser game that trains mental arithmetic with a separate, adaptive learning path per child.
 Accuracy first, then automatic recall, then speed.
 
-> The [`autolog/`](autolog/) folder is a separate project (AutoLog, a vehicle logbook spec) and is
-> not part of Kalkula; Kalkula's build, tests and deploy cover only `src/`.
-
 ```bash
 npm install
 npm run dev        # http://localhost:5173
