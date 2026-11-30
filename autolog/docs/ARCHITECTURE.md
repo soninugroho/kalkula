@@ -38,6 +38,9 @@ unit tests, Playwright (WebKit, iPhone viewport) for E2E.
 
 ## 2. Repository layout (target)
 
+Everything lives under `autolog/` in the Kalkula repository, fully separate from Kalkula's own
+`src/` (no shared dependencies, config or build). Paths below are relative to `autolog/`.
+
 ```
 apps/web/                       PWA
   src/features/fuel/            screens, forms, hooks for the Fuel tab
@@ -59,6 +62,8 @@ packages/fuel-engine/           pure TypeScript, zero dependencies, no I/O, no D
 packages/ocr-parsers/           receipt / dispenser / odometer text → candidate fields (pure)
 supabase/migrations/            SQL from DATABASE_SCHEMA.md
 supabase/functions/             edge functions above (import fuel-engine)
+package.json, pnpm-workspace.yaml  AutoLog's own workspace root (independent of Kalkula's)
+.github → root .github/workflows/autolog.yml with paths: ['autolog/**']
 ```
 
 ## 3. Dependencies on the core

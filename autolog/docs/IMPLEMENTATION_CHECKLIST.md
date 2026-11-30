@@ -14,7 +14,8 @@ Legend: ☐ to do · **P1/P3/P4** = roadmap phase · 🧪 = has acceptance tests
 
 ## 1. Foundations (P1)
 
-- ☐ Monorepo: `apps/web`, `packages/fuel-engine`, `packages/ocr-parsers`, `supabase/`
+- ☐ Workspace inside `autolog/` (own `package.json`, lockfile, tsconfig): `apps/web`, `packages/fuel-engine`, `packages/ocr-parsers`, `supabase/`
+- ☐ Separate CI workflow `.github/workflows/autolog.yml` triggered only by `autolog/**`; Kalkula's deploy workflow unchanged
 - ☐ Decimal wrapper (`Money`, `Liters`, `Km`) in fuel-engine; lint rule banning `number` arithmetic on stored amounts
 - ☐ Shared zod schemas for fuel transaction payloads (client + Edge Functions)
 - ☐ Indonesian number parser (BR-3.5) 🧪
@@ -103,7 +104,7 @@ Legend: ☐ to do · **P1/P3/P4** = roadmap phase · 🧪 = has acceptance tests
 
 ## 9. Acceptance test matrix (addendum §31)
 
-All engine tests live in `packages/fuel-engine/src/__tests__/` and are named after the rule, e.g.
+All engine tests live in `autolog/packages/fuel-engine/src/__tests__/` and are named after the rule, e.g.
 `BR-7.3a full-to-full with two partials`. Expected values come from BUSINESS_RULES examples
 and are hand-computed.
 

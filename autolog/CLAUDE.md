@@ -1,15 +1,27 @@
 # CLAUDE.md — AutoLog
 
 Guidance for Claude Code and other contributors working on AutoLog. Read this before changing code
-or docs. Source documents in this folder: PROJECT_PLAN.md · ARCHITECTURE.md ·
-DATABASE_SCHEMA.md · BUSINESS_RULES.md · IMPLEMENTATION_CHECKLIST.md.
+or docs. Specification: [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) ·
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) ·
+[docs/BUSINESS_RULES.md](docs/BUSINESS_RULES.md) · [docs/IMPLEMENTATION_CHECKLIST.md](docs/IMPLEMENTATION_CHECKLIST.md).
+
+## Repository layout
+
+AutoLog lives entirely in `autolog/` inside the Kalkula repository and is a **separate project**:
+
+- All AutoLog code, config, migrations and its own `package.json`/lockfile go under `autolog/`.
+  Run every AutoLog command from `autolog/`. All paths below are relative to it.
+- Never import from, or add dependencies to, Kalkula (`../src`, root `package.json`), and never
+  change Kalkula files as part of AutoLog work.
+- Kalkula's typecheck, tests and GitHub Pages deploy are scoped to the root `src/` and must stay
+  that way. AutoLog CI gets its own workflow with `paths: ['autolog/**']`.
 
 > The base spec (sections 1–18) was not available when revision 2 was written; items marked
 > **[assumed core]** are placeholders. Do not build on an assumed-core detail without confirming it.
 
 ## Status
 
-Specification only. **Do not start implementation** until IMPLEMENTATION_CHECKLIST §0 is checked.
+Specification only. **Do not start implementation** until docs/IMPLEMENTATION_CHECKLIST.md §0 is checked.
 
 ## Non-negotiable invariants
 
@@ -42,12 +54,13 @@ Specification only. **Do not start implementation** until IMPLEMENTATION_CHECKLI
   write only `draft`/`pending_review` rows directly.
 - Every new table: `owner_id`, composite FK to `vehicles(id, owner_id)` if vehicle-scoped, RLS
   policies, and pgTAP tests for cross-user access.
-- Schema changes go in a new migration and in DATABASE_SCHEMA.md in the same PR.
+- Schema changes go in a new migration and in docs/DATABASE_SCHEMA.md in the same PR.
 - Mobile first: test the fuel form and review screen at iPhone width (390×844, WebKit).
 
-## Commands (target)
+## Commands (target, run from `autolog/`)
 
 ```bash
+cd autolog
 pnpm install
 pnpm dev                           # PWA at http://localhost:5173
 pnpm test                          # all unit tests (Vitest)
@@ -58,7 +71,7 @@ pnpm e2e -- --trace off            # Playwright (WebKit, iPhone viewport)
 
 ## When changing rules
 
-1. Update BUSINESS_RULES.md first (with a worked example if numeric).
+1. Update docs/BUSINESS_RULES.md first (with a worked example if numeric).
 2. Add/adjust the test named after that rule.
 3. Implement.
 4. If outputs change, bump `ENGINE_VERSION`.

@@ -147,4 +147,4 @@ the user already uses manually.
 | [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) | Tables, constraints, indexes, RLS, triggers |
 | [BUSINESS_RULES.md](BUSINESS_RULES.md) | Every calculation and validation rule, with worked examples |
 | [IMPLEMENTATION_CHECKLIST.md](IMPLEMENTATION_CHECKLIST.md) | Ordered build tasks and acceptance test matrix |
-| [CLAUDE.md](CLAUDE.md) | Working rules for coding agents and contributors |
+| [CLAUDE.md](../CLAUDE.md) | Working rules for coding agents and contributors |
